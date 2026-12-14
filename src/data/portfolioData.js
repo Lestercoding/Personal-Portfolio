@@ -13,14 +13,14 @@ export const profile = {
 export const contacts = [
   { icon: "mail", label: "Email", value: "jpjimeno@student.apc.edu.ph", href: "mailto:jpjimeno@student.apc.edu.ph" },
   { icon: "pin", label: "Location", value: "Taguig, Philippines" },
-  { icon: "code", label: "GitHub", value: "github.com/SudoJLester", href: "https://github.com/SudoJLester" },
+  { icon: "code", label: "GitHub", value: "github.com/Lestercoding", href: "https://github.com/Lestercoding" },
   { icon: "link", label: "LinkedIn", value: "linkedin.com/in/jl-jimeno", href: "https://www.linkedin.com/in/jl-jimeno/" },
 ];
 
 export const skills = [
   { id: "html", category: "Web & Programming", name: "HTML5", detail: "Semantic markup and W3C validation" },
-  { id: "css", category: "Web & Programming", name: "CSS3, Sass, CSS Modules", detail: "Responsive layouts and theme tokens" },
-  { id: "js", category: "Web & Programming", name: "JavaScript ES6+ and React", detail: "Hooks, routing, and component composition" },
+  { id: "css", category: "Web & Programming", name: "CSS3, Sass, and Tailwind CSS", detail: "Responsive layouts and theme tokens" },
+  { id: "js", category: "Web & Programming", name: "JavaScript ES6+ and React", detail: "Hooks, state, and component composition" },
   { id: "py-java", category: "Web & Programming", name: "Python and Java", detail: "Programming fundamentals, data structures, and algorithms" },
   { id: "git", category: "Dev Workflows & OS", name: "Git and GitHub", detail: "Branching workflows and code review" },
   { id: "tooling", category: "Dev Workflows & OS", name: "VS Code and Vite", detail: "Project setup and debugging" },
@@ -42,12 +42,13 @@ export const projects = [
     title: "JL.dev React Portfolio",
     category: "Web & Cloud",
     isCompleted: false,
-    description: "Multi-route React and Vite app built for MOBPROG IT252, with Portal previews, lazy-loaded routes, and a remembered light or dark theme.",
-    stack: ["React", "Vite", "React Router", "Sass"],
+    description:
+      "Single-page React, Vite, and Tailwind CSS portfolio with a remembered light or dark theme, category filters, and a highlights modal.",
+    stack: ["React", "Vite", "Tailwind CSS"],
     highlights: [
-      "Three routes (Profile, Gallery, Guestbook) loaded on demand with React.lazy",
+      "Single-page layout with anchor navigation to About, Projects, and Contact",
       "Theme choice saved in localStorage and synced across open tabs",
-      "Gallery and project previews rendered through a keyboard-friendly React Portal",
+      "Skill and project filters with useMemo and useTransition, plus a Portal modal for highlights",
     ],
   },
   {
@@ -55,11 +56,11 @@ export const projects = [
     title: "LockedIn Static Web Portfolio",
     category: "Web & Cloud",
     isCompleted: true,
-    description: "A basic multi-page HTML5 and CSS3 personal website that this React version replaces.",
+    description: "A basic multi-page HTML5 and CSS3 personal website that JL.dev replaces.",
     stack: ["HTML5", "CSS3"],
     highlights: [
       "Three pages: Profile, Skills and Experience, Interests and Projects",
-      "Montserrat and Nunito type pairing, carried over into JL.dev",
+      "Montserrat and Nunito type pairing",
       "Float-based card rows built with a clearfix layout",
     ],
   },
@@ -87,16 +88,17 @@ export const projects = [
     highlights: [
       "Keyframe timing, motion transitions, and visual effects compositing in After Effects",
       "Audio sync, color finishing, and export workflow for social video playback",
-  ],
-},
+    ],
+  },
   {
     id: "scrobbl",
     title: "SCROBBL Music Tracker",
     category: "Web & UI/UX",
     isCompleted: true,
-    description: "Music-tracking web application converted from a USERDES UI/UX prototype into a modular React and Tailwind CSS app.",
+    description:
+      "Music-tracking web application converted from a USERDES UI/UX prototype into a modular React and Tailwind CSS app.",
     stack: ["React", "Vite", "Tailwind CSS"],
-    projectUrl: "https://github.com/SudoJLester/Personal-Portfolio",
+    projectUrl: "https://github.com/Lestercoding/SCROBBL",
     linkLabel: "GitHub Repo",
     highlights: [
       "Converted static USERDES prototype screens into reusable, normalized React components",
@@ -104,5 +106,4 @@ export const projects = [
       "Structured repository workflow with clean modular file organization",
     ],
   },
-
 ];
