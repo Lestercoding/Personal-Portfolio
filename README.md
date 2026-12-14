@@ -1,49 +1,28 @@
-# JL.dev: Lester Jimeno's personal profile (MOBPROG IT252)
+# JL.dev: Lester Jimeno's Developer Portfolio
 
-React + Vite rebuild of the LockedIn HTML portfolio. Branch: `_customize_my_website`.
+A single-page portfolio built with React, Vite, and Tailwind CSS v4 for the WEBPROG midterm. The site uses one smooth-scrolling layout with anchor navigation to About, Projects, and Contact. Live site: https://lestercoding.github.io/Personal-Portfolio/
+
+## Getting started
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build in dist/
+npm run dev       # local dev server
+npm run lint      # oxlint checks
+npm run build     # production build in dist/
+npm run preview   # serve the production build locally
+npm run deploy    # build and publish dist/ to the gh-pages branch
 ```
 
-Routes: `/` profile and skills, `/gallery` picture gallery, `/guestbook` survey form. Unknown paths redirect to `/`. `vercel.json` rewrites deep links to `index.html` so refreshing `/gallery` on Vercel does not 404.
+## Features
 
-## Personal research features
+The navigation bar toggles between light and dark mode. The choice is saved in localStorage and synced across open tabs. An inline script in `index.html` applies the saved theme before React loads, so the page does not flash the wrong colors.
 
-1. Theme persistence: `useReducer` in `src/context/ThemeContext.jsx` stores the choice in `localStorage`, sets `data-theme` on `<html>`, and syncs other open tabs through the `storage` event. An inline script in `index.html` applies it before React loads to avoid a flash.
-2. Accessible Portal modal: `src/components/Modal.jsx` renders into `#modal-root`, closes on Escape or backdrop click, locks body scroll, and returns focus to the button that opened it.
+The skills and projects sections each have category filters that use `useMemo` and `useTransition`. Project highlights open in a React Portal modal that closes on Escape, on a backdrop click, or with the Close button, and returns focus to the button that opened it.
 
-## Checklist map
+The contact form validates the name, email, and message fields on submit and shows an inline confirmation when all of them pass.
 
-| # | Item | Where |
-|---|------|-------|
-| 1-2 | `let`/`const`, arrow functions | all modules |
-| 3 | Class component | `components/LegacyBadge.jsx` |
-| 4 | `.map()` lists with keys | `pages/Home.jsx`, `pages/Gallery.jsx` |
-| 5 | Destructuring | `components/ProjectCard.jsx`, `pages/Guestbook.jsx` |
-| 6 | ES modules | all of `src/` |
-| 7 | Ternary | `components/Header.jsx`, `components/ProjectCard.jsx` |
-| 8 | Spread | `hoc/withLogger.jsx`, `pages/Guestbook.jsx`, `data/portfolioData.js` |
-| 9 | JSX expressions and attributes | all components |
-| 10 | `if` before JSX return | `SkillList` in `Home.jsx`, `GallerySection` in `Gallery.jsx` |
-| 11 | Props and `children` | `context/ThemeContext.jsx`, `components/Modal.jsx` |
-| 12 | Events and conditional rendering | filters, theme toggle, mobile menu, modal, form errors |
-| 13 | Picture gallery | `pages/Gallery.jsx` |
-| 14 | Form (text, textarea, select, radio, checkbox) | `pages/Guestbook.jsx` |
-| 15 | Portal | `components/Modal.jsx` |
-| 16 | `lazy` + `Suspense` | `App.jsx` |
-| 17 | React Router | `App.jsx`, `components/Header.jsx` |
-| 18 | `useTransition` | `pages/Home.jsx`, `pages/Gallery.jsx` |
-| 19 | `forwardRef` | `FormInput` in `pages/Guestbook.jsx` |
-| 20 | HOC | `hoc/withLogger.jsx` wraps every page |
-| 21 | CSS and media queries | `styles/global.css`, `components/Header.module.css` |
-| 22 | Sass | `styles/variables.scss` |
-| 23 | CSS Modules | `components/Header.module.css` |
-| 24 | CSS-in-JS | `components/ProjectCard.jsx` |
-| 25-31 | `useState`, `useEffect`, `useContext`, `useRef`, `useReducer`, `useCallback`, `useMemo` | `Guestbook.jsx`, `App.jsx`, `Header.jsx`, `Modal.jsx`, `ThemeContext.jsx`, `Home.jsx`, `Gallery.jsx` |
+## Project structure
 
-## Credits
+`src/components/` holds one file per section (Navbar, Hero, About, Projects, Contact, Footer) plus shared pieces (FilterPills, ProjectCard, Modal). `src/context/ThemeContext.jsx` manages the theme. `src/data/portfolioData.js` holds all profile, skill, contact, and project content, so most copy changes happen in one file.
 
-Fonts: Montserrat and Nunito from Google Fonts. Album covers load from Genius, Wikipedia, and Spotify's CDN, with a local fallback image if a link breaks. All other images are local SVG placeholders in `public/images/`.
+Images live in `public/images/` and are referenced through `import.meta.env.BASE_URL`. That keeps them working under the `/Personal-Portfolio/` base path used by GitHub Pages.
